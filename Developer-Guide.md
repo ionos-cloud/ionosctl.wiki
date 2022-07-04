@@ -8,6 +8,16 @@ _New proposals are always welcomed in order to improve the IONOSCTL!_
 
 ## Step 2. - Add commands
 
+### List
+
+### Get
+
+### Create
+
+### Update
+
+### Delete
+
 ## Step 3. - Add tests
 
 ## Step 4. - Add documentation

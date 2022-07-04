@@ -22,6 +22,8 @@ _New proposals are always welcomed in order to improve the IONOSCTL!_
 
 ## Step 4. - Add documentation
 
+# Structure of the project
+
 # Integration of a new option for commands
 
 ## Global option

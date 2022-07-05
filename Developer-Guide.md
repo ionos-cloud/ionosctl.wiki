@@ -115,12 +115,6 @@ make docs_update
 
 After generating the files for a new service, update the `docs/summary.md` file to link the files.
 
-# Integration of a new option for commands
-
-## Global option
-
-## Local option
-
 # Release a new version
 
 In order to release a new version of IONOSCTL, a new tag will be created.

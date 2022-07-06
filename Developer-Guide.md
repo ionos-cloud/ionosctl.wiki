@@ -36,9 +36,9 @@ IONOS Cloud CLI has a `core` package, which is a wrapper around [viper](https://
 
 In the `CommandBuilder` structure, there are the `Namespace`, `Resource` and `Verb` fields. These fields are determining the command "levels" or "namespaces". In order to make sure we have correctly managed a flag, using [viper](https://github.com/spf13/viper), we save the flags values with an _unique identifier_ per command. 
 
-For a global flag (global flag refers to a flag set at multiple commands in a namespace), the unique identifier has the following format: `<verb>.<flag-name>`.
+For a global flag (global flag refers to a flag set at multiple commands, set at a parent command level), the unique identifier has the following format: `<verb>.<flag-name>`.
 
-For a local flag (local flag refers to a flag set at the command level), the unique identifier has the following format: `<namespace>.<resource>.<verb>.<flag-name>`.
+For a local flag (local flag refers to a flag set at the command level, set at a child command level), the unique identifier has the following format: `<namespace>.<resource>.<verb>.<flag-name>`.
 
 Methods such as `core.GetGlobalFlagName()` and `core.GetFlagName()` return the expected _unique identifiers_ for flags.
 

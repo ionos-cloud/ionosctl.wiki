@@ -128,5 +128,5 @@ Done with the release of a new version of the IONOSCTL. 🎉
 
 # Recommendations
 
-- [ ] "format" go imports using `goimports -l -w` before merging (you can use `sudo apt install golang-golang-x-tools` for installation of the tool)
+- [ ] "format" go imports aligned with best practices, using `goimports -l -w` before merging (you can use `sudo apt install golang-golang-x-tools` for installation of the tool)
 

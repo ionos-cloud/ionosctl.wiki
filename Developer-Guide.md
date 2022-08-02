@@ -95,6 +95,8 @@ In order to generate mocks use:
 make mocks_update
 ```
 
+_Note_: when using mocks in unit tests, make sure to specify the expected calls in the correct order, and to give the expected parameters according to what has been set as flags (using `viper.Set`). The unit tests will run at every CI, and release and they will not create resources on IONOS Cloud.
+
 In order to run the tests use:
 
 ```bash

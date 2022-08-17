@@ -51,9 +51,10 @@ Regarding **options** for a flag (e.g. deprecated, required), use `core.<Option-
 First step for integration of a new service is to add a wrapper for IONOS Cloud service.
 - [ ] in the `services` directory, add a new directory  named `<service-name>`
 - [ ] in the `services/<service-name>` directory, create a new directory named `resources`. The `resources` package will contain interfaces for the IONOS Cloud SDKs Go functions, and units tests for that and auto-generated mocks. Each resource methods and interface will be stored in a `<resource-name>.go` file.
+- [ ] in the `tools/<service-name>` directory, add regenerate_mocks.sh` file - specifying the source files from which mocks will be generated (e.q. mockgen -source <resource-name>.go > mocks/<resource-name>Service.go)
 - [ ] in the `services/<service-name>` directory, add `constants.go` file - containing constants for default values and for options names and short names for the service commands
-- [ ] in the `services/<service-name>` directory, add `services.go` file - initializing all the services defined in the `<service-name>/resources` package. Add the `Services` struct defined in this file into the `pkg/core/command_runner.go` file, in the `ResourcesMocksTest` structure and initialize it in the `NewCommandCfg()` function. 
-- [ ] in the `services/<service-name>` directory, add `test.go` file - initializing mocks for all the services defined in the `<service-name>/resources` package. Add the `ResourceMocks` struct defined in this file into the `pkg/core/test.go` file, in the `CommandConfig` structure and initialize it in the `CmdConfigTest()` function.
+- [ ] in the `services/<service-name>` directory, add `services.go` file - initializing all the services defined in the `<service-name>/resources` package. Add the `Services` struct defined in this file into the `pkg/core/command_runner.go` file, in the `CommandConfig` structure and initialize it in the `NewCommandCfg()` function. 
+- [ ] in the `services/<service-name>` directory, add `test.go` file - initializing mocks for all the services defined in the `<service-name>/resources` package. Add the `ResourceMocks` struct defined in this file into the `pkg/core/test.go` file, in the `ResourcesMocksTest` structure and initialize it in the `initMockResources()` and `initMockServices()` function.
 
 _Note_: For a new service integration, a corresponding SDK Go for the new service will be used. Add it into the `go.mod` file and use `make vendor.update` to update the dependencies.
 
@@ -62,10 +63,10 @@ _Note_: For a new service integration, a corresponding SDK Go for the new servic
 The next step is to add commands for the new service resources.
 
 - [ ] in the `commands` directory, add a new directory named `<service-name>`
-- [ ] in the `services/<service-name>` directory, add `<resource-name>.go` file which will contain the commands for that resource. The `PreRun` and `Run` implementatios will be added.
-- [ ] in the `services/<service-name>` directory, add `completer` directory, which contains functions for the completion support of the CLI (e.g.: for filters - if supported by the API, for resources ids)
-- [ ] in the `services/<service-name>` directory, add `query` directory, which contains functions for the query options of the CLI, for list commands (e.g.: for filters, for depth options)
-- [ ] in the `services/<service-name>` directory, add `waiter` directory, which contains functions for the waiting options of the CLI, for create/update/delete commands, waiting for requests - if supported by the API, and waiting for AVAILABLE or ACTIVE state, for deletion of the resources, etc.
+- [ ] in the `commands/<service-name>` directory, add `<resource-name>.go` file which will contain the commands for that resource. The `PreRun` and `Run` implementatios will be added.
+- [ ] in the `commands/<service-name>` directory, add `completer` directory, which contains functions for the completion support of the CLI (e.g.: for filters - if supported by the API, for resources ids)
+- [ ] in the `commands/<service-name>` directory, add `query` directory, which contains functions for the query options of the CLI, for list commands (e.g.: for filters, for depth options)
+- [ ] in the `commands/<service-name>` directory, add `waiter` directory, which contains functions for the waiting options of the CLI, for create/update/delete commands, waiting for requests - if supported by the API, and waiting for AVAILABLE or ACTIVE state, for deletion of the resources, etc.
 - [ ] finally, call `<resource-name>Cmd()` function in the `commands/root.go` file, in the `addCommands()` function, in order for the commands to be available with the `ionosctl` root command.
 
 ### Recommendations

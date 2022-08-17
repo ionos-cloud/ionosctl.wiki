@@ -52,6 +52,7 @@ First step for integration of a new service is to add a wrapper for IONOS Cloud 
 - [ ] in the `services` directory, add a new directory  named `<service-name>`
 - [ ] in the `services/<service-name>` directory, create a new directory named `resources`. The `resources` package will contain interfaces for the IONOS Cloud SDKs Go functions, and units tests for that and auto-generated mocks. Each resource methods and interface will be stored in a `<resource-name>.go` file.
 - [ ] in the `tools/<service-name>` directory, add regenerate_mocks.sh` file - specifying the source files from which mocks will be generated (e.q. mockgen -source <resource-name>.go > mocks/<resource-name>Service.go)
+- [ ] in the `tools/<service-name>` directory, add <service-name>.mk file - adding the command for updating the mocks
 - [ ] in the `services/<service-name>` directory, add `constants.go` file - containing constants for default values and for options names and short names for the service commands
 - [ ] in the `services/<service-name>` directory, add `services.go` file - initializing all the services defined in the `<service-name>/resources` package. Add the `Services` struct defined in this file into the `pkg/core/command_runner.go` file, in the `CommandConfig` structure and initialize it in the `NewCommandCfg()` function. 
 - [ ] in the `services/<service-name>` directory, add `test.go` file - initializing mocks for all the services defined in the `<service-name>/resources` package. Add the `ResourceMocks` struct defined in this file into the `pkg/core/test.go` file, in the `ResourcesMocksTest` structure and initialize it in the `initMockResources()` and `initMockServices()` function.
@@ -90,6 +91,8 @@ In order to keep a consistent behaviour over the `ionosctl` commands, please be 
 
 Right now, IONOS Cloud CLI has support for unit tests, using mocks, validating if the options set by the user are correctly sent to the API. Add unit tests for `services`, for `commands`, `completer`, `waiter` functions.
 
+- [ ] in the `tools/<service-name>` directory, in the <service-name>.mk file add the commands for testing.
+
 In order to generate mocks use:
 
 ```bash
@@ -108,7 +111,9 @@ make test
 
 The documentation for each command is generated based on the input added in `commands/<service-name>/<resource-name>.go` file. Usage, short, long descriptions, examples, aliases, options, descriptions for options - are all included in the generated documentation.
 
-In order to generate documentation for a new service, we might need to add updates in the `tools/regenerate_doc.sh`. The tool generates the documentation and moves, copies the file in specific `<service-entire-name>` directories.
+In the `tools/<service-name>` directory, add doc.go file that writes the documentation, that generates the documentation.
+
+In order to generate documentation for a new service, we might need to add updates in the `tools/regenerate_doc.sh`. The tool generates the documentation and moves, copies the file in specific `<service-entire-name>` directories. Also, in the `tools/<service-name>` directory, in the <service-name>.mk file we need to add the command for updating the documentation.
 
 In order to generate/update documentation use:
 

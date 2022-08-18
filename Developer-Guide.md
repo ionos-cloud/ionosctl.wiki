@@ -91,7 +91,7 @@ In order to keep a consistent behaviour over the `ionosctl` commands, please be 
 
 Right now, IONOS Cloud CLI has support for unit tests, using mocks, validating if the options set by the user are correctly sent to the API. Add unit tests for `services`, for `commands`, `completer`, `waiter` functions.
 
-- [ ] in the `tools/<service-name>` directory, in the <service-name>.mk file add the commands for testing.
+In the `tools/<service-name>` directory, in the <service-name>.mk file add the commands for testing.
 
 In order to generate mocks use:
 

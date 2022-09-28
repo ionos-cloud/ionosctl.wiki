@@ -132,6 +132,7 @@ In order to release a new version of IONOSCTL, a new tag will be created.
 - [ ] from the terminal, create a new tag using `git tag` command. (e.g.: `git tag -a "vMAJOR.MINOR.PATCH" -m "IONOS Cloud CLI version MAJOR.MINOR.PATCH"`
 - [ ] push the new tag and a CD workflow will be triggered - will result in new a release [here](https://github.com/ionos-cloud/ionosctl/releases): `git push origin (tag-here)`
 - [ ] after the new release is created, update the corresponding release notes
+- [ ] Release on snap by running `snapcraft` then `snapcraft upload --release=stable ionosctl_(tag-here)_amd64.snap`
 
 Done with the release of a new version of the IONOSCTL. 🎉
 

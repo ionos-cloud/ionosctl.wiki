@@ -136,7 +136,7 @@ Happy Developing! 🎉
 
 # Settings for Goland IDE to avoid import bugs
 
-Make sure your repo
+Make sure your repo exists in $GOPATH
 
 Make sure Go Modules integration is enabled in settings (Preferences / Settings | Go | Go Modules),            
 

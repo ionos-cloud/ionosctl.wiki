@@ -20,3 +20,9 @@ Ensure that 'multipass' is setup correctly and try again.
 ```
 
 Solution: https://forum.snapcraft.io/t/snapcraft-stopped-working-issuing-multipass-error/30157/2
+
+```
+launch failed: cannot connect to the multipass socket                           
+Please ensure multipassd is running and '/var/snap/multipass/common/multipass_socket' is accessible
+```
+Solution: `sudo snap restart multipass.multipassd`

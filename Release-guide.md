@@ -10,3 +10,13 @@ In order to release a new version of IONOSCTL, a new tag will be created.
 - [ ] Release on snap by running `snapcraft` then `snapcraft upload --release=stable ionosctl_(tag-here)_amd64.snap`
 
 Done with the release of a new version of the IONOSCTL. 🎉
+
+# Issues
+
+```
+launch failed: Remote "snapcraft" is unknown or unreachable.                    
+An error occurred with the instance when trying to launch with 'multipass': returned exit code 2.
+Ensure that 'multipass' is setup correctly and try again.
+```
+
+Solution: https://forum.snapcraft.io/t/snapcraft-stopped-working-issuing-multipass-error/30157/2

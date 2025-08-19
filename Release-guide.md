@@ -4,10 +4,19 @@ In order to release a new version of IONOSCTL, a new tag will be created.
 - [ ] ___Make sure changelog is updated, and you are up to date with `master`!!___
 - [ ] Run `git tag -a "vMAJOR.MINOR.PATCH" -m "various bugfixes and performance improvements. Foo API support"`
 - [ ] `git push origin (tag-here)` and wait for CD to complete - will result in new a release [here](https://github.com/ionos-cloud/ionosctl/releases): 
-- [ ] after the new release is created, update the corresponding release notes
+
+- [ ] Check these links:
+- https://github.com/ionos-cloud/ionosctl/releases
+- https://github.com/ionos-cloud/homebrew-ionos-cloud
+- https://github.com/ionos-cloud/scoop-bucket
+- https://snapcraft.io/ionosctl/releases
+
+- [ ] after the new release is created, update the corresponding release notes on Github Releases
 - [ ] Promote release from candidate to stable on snap store
 
+
 Done with the release of a new version of the IONOSCTL. 🎉
+
 
 # <OLD> Issues
 

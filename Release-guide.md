@@ -3,6 +3,7 @@
 In order to release a new version of IONOSCTL, a new tag will be created.
 - [ ] ___Make sure changelog is updated, and you are up to date with `master`!!___
 - [ ] Run `git tag -a "vMAJOR.MINOR.PATCH" -m "various bugfixes and performance improvements. Foo API support"`
+    - follow semver: https://semver.org/
 - [ ] `git push origin (tag-here)` and wait for CD to complete - will result in new a release [here](https://github.com/ionos-cloud/ionosctl/releases): 
 
 - [ ] Check these links:
